@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/bg_logo.png";
+import { socials } from "../data/site";
+const pages = ["Про компанію", "Модульні будинки", "Комерційні об’єкти", "Політика конфіденційності", "Російська версія"];
+---
+<footer class="footer container">
+  <div class="brand">
+    <a class="logo" href="#top"><Image src={logo} alt="КБК" width={126} height={34} densities={[1, 1.32]} /></a>
+    <p>Карпати Буд Каркас</p>
+  </div>
+  <ul class="pages">{pages.map((p) => <li><FutureLink>{p}</FutureLink></li>)}</ul>
+  <ul class="socials" data-rec="S-R004" aria-label="Соцмережі">{socials.map((s) => <li><a class="link" href={s.url}>{s.name}</a></li>)}</ul>
+</footer>
+
+<style>
+  .footer { display: grid; gap: var(--space-xl); padding-block: var(--space-2xl); background: var(--color-karkas); }
+  .brand { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); font-family: var(--font-display); font-weight: var(--weight-display); font-size: 1.25rem; }
+  .logo { display: flex; align-items: center; min-height: 3.25rem; padding: var(--space-xs) var(--space-md); background: var(--color-surface); }
+  .pages, .socials { display: flex; flex-wrap: wrap; column-gap: var(--space-xl); }
+  .pages :global(.future-link__note) { top: auto; bottom: 100%; }
+  .footer .link:hover { color: var(--color-text); text-decoration-thickness: 3px; }
+  @media (min-width: 70rem) {
+    .footer { grid-template-columns: minmax(0, 1fr) auto; padding-block: var(--space-3xl) var(--space-2xl); }
+    .socials { justify-content: end; align-items: center; }
+    .pages { grid-column: 1 / -1; grid-row: 2; }
+  }
+</style>

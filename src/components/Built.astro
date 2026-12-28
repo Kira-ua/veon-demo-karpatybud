@@ -1,0 +1,71 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import tatariv from "../assets/tatariv-2-6.jpg";
+import verhovyna from "../assets/verhovyna-5-1.jpg";
+import hodovytsia from "../assets/lviv-4-9.jpg";
+import hadiach from "../assets/gadyach-9.jpg";
+import malekhiv from "../assets/malehiv-3.jpg";
+const left = [
+  { place: "с. Татарів", image: tatariv, alt: "Будинок на палях із терасою, обшитою деревом" },
+  { place: "Верховина", region: "Івано-Франківська область", image: verhovyna, wide: true, alt: "Темний видовжений будинок із засклення на засніженому схилі" },
+];
+const right = [
+  { place: "с. Годовиця", image: hodovytsia, alt: "Будинок із темною металевою покрівлею та дерев’яною терасою" },
+  { place: "м. Гадяч", image: hadiach, alt: "Світлий одноповерховий будинок із терасою та рядом туй" },
+  { place: "с. Малехів", region: "Львівська область", image: malekhiv, alt: "Зелений дерев’яний будинок із білим ґанком" },
+];
+const columns = [{ list: left, sizes: "(min-width: 90rem) 785px, (min-width: 70rem) 56vw, 100vw" }, { list: right, sizes: "(min-width: 90rem) 555px, (min-width: 70rem) 40vw, 100vw" }];
+---
+<section id="built" class="built" data-rec="R-004">
+  <div class="container">
+    <h2>Уже побудовано</h2>
+    <div class="grid">
+      {columns.map((c, i) => (
+        <div class="col">
+          {c.list.map((o) => (
+            <figure class:list={["object", { "object--wide": o.wide }]}>
+              <Picture src={o.image} alt={o.alt} formats={["avif"]} fallbackFormat="webp" widths={[400, 640, 800, 1040, 1280]} sizes={c.sizes} quality={70} />
+              <figcaption><h3>{o.place}</h3>{o.region && <p class="note">{o.region}</p>}</figcaption>
+            </figure>
+          ))}
+          {i === 0 && (
+            <div class="total">
+              <p>Більше 600&nbsp;об’єктів по всій Україні</p>
+              <FutureLink>Усі об’єкти</FutureLink>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .built { padding-block: var(--section-gap-l); }
+  .grid { display: grid; gap: var(--space-xl); padding-top: var(--space-xl); }
+  .col { display: grid; gap: var(--space-xl); align-content: start; }
+  .object { margin-inline: calc(-1 * var(--gutter)); }
+  .object :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .object--wide :global(img) { aspect-ratio: 16 / 9; object-position: 50% 0; }
+  figcaption { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--space-md); padding: var(--space-sm) var(--gutter) 0; }
+  .total p { max-width: 14em; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-quote); line-height: 1.12; letter-spacing: -0.02em; }
+  .total { display: grid; gap: var(--space-sm); justify-items: start; }
+  @media (max-width: 69.99rem) {
+    .col { display: contents; }
+    .total { order: 1; padding-block: var(--space-md); }
+  }
+  @media (min-width: 40rem) {
+    .object { margin-inline: 0; }
+    figcaption { padding-inline: 0; }
+  }
+  @media (min-width: 70rem) {
+    .built { padding-top: var(--section-gap-s); }
+    .grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--gap-columns); padding-top: 0; }
+    .col { gap: var(--space-2xl); padding-top: var(--space-2xl); }
+    .col + .col { padding-top: calc(var(--space-2xl) + 7.5rem); }
+    .col:first-child { grid-template-rows: auto auto 1fr; align-content: stretch; }
+    .total { align-self: end; align-content: end; padding-top: var(--space-2xl); }
+    .total p { max-width: 11em; font-size: var(--text-statement); line-height: 1.04; }
+  }
+</style>

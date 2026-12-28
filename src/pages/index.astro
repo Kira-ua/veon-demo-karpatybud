@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Projects from "../components/Projects.astro";
+import Kits from "../components/Kits.astro";
+import Built from "../components/Built.astro";
+import Reviews from "../components/Reviews.astro";
+import Offer from "../components/Offer.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { email, phones, socials } from "../data/site";
+
+const tel = (href: string) => href.replace("tel:", "");
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": ["Organization", "HomeAndConstructionBusiness"],
+  name: "Карпати Буд Каркас",
+  alternateName: "КБК",
+  foundingDate: "2012",
+  telephone: [tel(phones.build.href), tel(phones.second.href)],
+  email,
+  address: [
+    { "@type": "PostalAddress", addressCountry: "UA", addressLocality: "Івано-Франківськ", streetAddress: "вул. Івасюка, 19А" },
+    { "@type": "PostalAddress", addressCountry: "UA", addressLocality: "Київ", streetAddress: "вул. Кирило-Мефодіївська, 2, секція 4, офіс 409" },
+  ],
+  areaServed: { "@type": "Country", name: "Україна" },
+  sameAs: socials.map((s) => s.url),
+};
+---
+<Base lang="uk" title="Каркасні будинки під ключ: ціни трьох комплектацій | КБК" description="Каркасні та модульні будинки по всій Україні. Вісім проєктів від 34 до 148 м² з цінами «Каркас», «Каркас +» і «під ключ». Будуємо з 2012 року.">
+  <script is:inline type="application/ld+json" data-rec="R-022" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Projects />
+  <Kits />
+  <Built />
+  <Reviews />
+  <Offer />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

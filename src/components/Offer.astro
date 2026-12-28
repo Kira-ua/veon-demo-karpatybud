@@ -1,0 +1,33 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { phones } from "../data/site";
+---
+<section id="offer" class="offer">
+  <div class="container grid">
+    <h2>Зимовий Ліс 2027</h2>
+    <p class="statement">До 148&nbsp;000&nbsp;грн знижки на&nbsp;«Нордіс», до&nbsp;75&nbsp;000&nbsp;грн на&nbsp;«Бруно»</p>
+    <div class="terms">
+      <p>Закуповуємо близько 400–500&nbsp;м³ пиломатеріалу, орієнтовно на 15–17 каркасних будинків.</p>
+      <p>Не діє на готові модульні будинки в наявності.</p>
+    </div>
+    <div class="actions">
+      <a class="btn btn--dark" href={phones.build.href}>Запитати про знижку</a>
+      <FutureLink>Умови пропозиції</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .offer { padding-block: var(--section-gap-s); background: var(--color-turnkey); color: var(--color-text); }
+  .grid { display: grid; gap: var(--space-xl); }
+  .statement { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-statement); line-height: 1.06; letter-spacing: -0.025em; text-wrap: balance; }
+  .terms { display: grid; gap: var(--space-sm); max-width: 34rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs) var(--space-xl); }
+  @media (min-width: 70rem) {
+    .offer { padding-block: var(--section-gap-s); }
+    .grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-2xl) var(--gap-columns); align-items: end; }
+    h2, .statement { grid-column: 1 / -1; }
+    .terms { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); padding-inline-end: var(--space-2xl); align-self: start; }
+    .actions { align-self: start; }
+  }
+</style>

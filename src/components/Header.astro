@@ -1,0 +1,85 @@
+---
+import { Image } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/bg_logo.png";
+import logoLight from "../assets/wg_logo.png";
+import { nav, phones, telegram } from "../data/site";
+---
+<header class="header container" data-rec="R-005">
+  <a class="logo" href="#top"><Image src={logo} alt="КБК" width={126} height={34} densities={[1, 1.32]} loading="eager" /></a>
+  <nav class="nav" aria-label="Головне меню">
+    <ul>
+      {nav.map((n) => <li>{n.href ? <a href={n.href}>{n.label}</a> : <FutureLink>{n.label}</FutureLink>}</li>)}
+    </ul>
+  </nav>
+  <a class="phone" href={phones.build.href}>{phones.build.label}</a>
+  <button class="menu-open js-only" type="button" aria-haspopup="dialog" aria-controls="menu">Меню</button>
+  <a class="call" href={phones.build.href} aria-label={`Зателефонувати ${phones.build.label}`}>
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.8a12 12 0 0 0 5.700 5.700L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" /></svg>
+  </a>
+</header>
+
+<dialog class="menu on-graphite" id="menu" aria-label="Меню">
+  <div class="menu__top">
+    <a class="logo" href="#top"><Image src={logoLight} alt="КБК" width={126} height={34} densities={[1, 1.32]} /></a>
+    <button class="menu-close" type="button">Закрити</button>
+  </div>
+  <nav aria-label="Меню сторінки">
+    <ul class="menu__list">
+      {nav.map((n) => <li>{n.href ? <a href={n.href}>{n.label}</a> : <FutureLink>{n.label}</FutureLink>}</li>)}
+    </ul>
+  </nav>
+  <div class="menu__contacts">
+    <a class="btn" href={phones.build.href}>{phones.build.label}</a>
+    <a class="btn btn--outline" href={phones.second.href}>{phones.second.label}</a>
+    <a class="btn btn--outline" href={telegram}>Telegram</a>
+  </div>
+</dialog>
+
+<style>
+  .header { position: sticky; top: 0; z-index: var(--z-header); display: flex; align-items: center; gap: var(--space-xs); min-height: var(--header-h); background: var(--color-bg); }
+  .logo { display: flex; align-items: center; min-height: 2.75rem; margin-inline-end: auto; }
+  .nav { display: none; }
+  .nav a, .nav :global(.future-link) { display: inline-flex; align-items: center; min-height: 2.75rem; white-space: nowrap; text-decoration: none; font-size: var(--text-sm); }
+  .nav a { transition: color var(--dur-micro) var(--ease-out); }
+  .nav a:hover { color: var(--color-action); text-decoration: underline; text-underline-offset: 0.35em; }
+  .nav a:active { color: var(--color-action-hover); }
+  .nav :global(.future-link) { color: var(--color-text-2); }
+  .phone { display: none; min-height: 2.75rem; align-items: center; font-family: var(--font-display); font-weight: var(--weight-display); font-size: 1.125rem; white-space: nowrap; text-decoration: none; transition: color var(--dur-micro) var(--ease-out); }
+  .phone:hover { color: var(--color-action); }
+  .phone:active { color: var(--color-action-hover); }
+  .menu-open, .menu-close { min-height: 2.75rem; padding: 0 var(--space-sm); border: 0; background: transparent; font-weight: 600; cursor: pointer; }
+  .menu-open:hover { color: var(--color-action); }
+  .menu-close:hover { color: var(--color-karkas); }
+  .menu-open:active, .menu-close:active { text-decoration: underline; }
+  .call { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; background: var(--color-action); color: var(--color-light); transition: background-color var(--dur-micro) var(--ease-out); }
+  .call:hover { background: var(--color-action-hover); }
+  .call:active { background: var(--color-text); }
+
+  .menu { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0 var(--gutter) var(--space-lg); border: 0; overflow-y: auto; }
+  .menu[open] { display: flex; flex-direction: column; animation: menu-in var(--dur-short) var(--ease-out); }
+  .menu::backdrop { background: var(--color-plus); }
+  .menu__top { display: flex; align-items: center; min-height: var(--header-h); }
+  .menu__list { padding-block: var(--space-lg); }
+  .menu__list a, .menu__list :global(.future-link) { display: flex; align-items: center; width: fit-content; min-height: 3.25rem; font-family: var(--font-display); font-weight: var(--weight-display); font-size: 1.625rem; line-height: 1.15; text-decoration: none; }
+  .menu__list :global(.future-link__note) { top: auto; bottom: 100%; }
+  .menu__list a:hover { color: var(--color-karkas); }
+  .menu__list a:active { text-decoration: underline; }
+  .menu__contacts { display: grid; gap: var(--space-xs); margin-top: auto; }
+  @keyframes menu-in { from { opacity: 0; } }
+
+  /* No scripts: the plain list replaces the dialog. */
+  @media (max-width: 69.99rem) {
+    :global(html:not(.js)) .header { position: static; flex-wrap: wrap; }
+    :global(html:not(.js)) .nav { display: block; order: 3; width: 100%; }
+    :global(html:not(.js)) .nav ul { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); }
+  }
+
+  @media (min-width: 70rem) {
+    .header { gap: var(--space-xl); }
+    .nav { display: block; }
+    .nav ul { display: flex; gap: clamp(var(--space-md), 1.9vw, var(--space-xl)); }
+    .phone { display: inline-flex; }
+    .menu-open, .call { display: none; }
+  }
+</style>

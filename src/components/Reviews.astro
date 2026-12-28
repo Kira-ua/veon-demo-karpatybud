@@ -1,0 +1,36 @@
+---
+// Quotes are verbatim from the client's reviews page (ux/demo-home.md). Do not edit the wording.
+---
+<section id="reviews" class="reviews">
+  <div class="container grid">
+    <h2>Андрій і Олег про свої будинки</h2>
+    <figure class="main">
+      <blockquote><p>«Цінами задоволений, совісний підхід до розрахунку - відсутнє подорожчання в кінці робіт»</p></blockquote>
+      <figcaption><b>Андрій</b>, Івано-Франківська обл., с.&nbsp;Клузів</figcaption>
+    </figure>
+    <div class="second">
+      <figure>
+        <blockquote><p>«Як тільки ми були готові до установки будинку, монтажна бригада з усім необхідним матеріалом була на будівельному майданчику, змонтували дуже швидко та якісно»</p></blockquote>
+        <figcaption><b>Олег</b>, с.&nbsp;Мостище, Київська обл., <time datetime="2015-09-07">07.09.2015</time></figcaption>
+      </figure>
+      <p class="google">Оцінка 4,6 у відгуках Google</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .reviews { padding-block: var(--section-gap-s); background: var(--color-surface); }
+  .grid { display: grid; gap: var(--space-2xl); }
+  .main p { font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-quote); line-height: 1.22; letter-spacing: -0.015em; }
+  blockquote p { text-wrap: pretty; }
+  figcaption { padding-top: var(--space-md); color: var(--color-text-2); font-size: var(--text-sm); }
+  figcaption b { color: var(--color-text); font-weight: 600; }
+  .second { display: grid; gap: var(--space-xl); }
+  .google { padding-top: var(--space-md); border-top: 1px solid var(--color-line); font-weight: 600; }
+  @media (min-width: 70rem) {
+    .reviews { padding-block: var(--section-gap); }
+    .grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-3xl); }
+    h2 { grid-column: 1 / -1; }
+    .main { padding-inline-end: var(--space-2xl); }
+  }
+</style>

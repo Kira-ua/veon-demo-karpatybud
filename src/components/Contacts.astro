@@ -1,0 +1,60 @@
+---
+import { Picture } from "astro:assets";
+import evening from "../assets/nordis-new-3.jpg";
+import { email, mapUrl, offices, phones, telegram } from "../data/site";
+---
+<section id="contacts" class="contacts on-graphite" data-rec="R-006,R-007">
+  <div class="text">
+    <h2>Поговорімо про ваш будинок</h2>
+    <div class="phones">
+      <a class="phone phone--main" href={phones.build.href}>{phones.build.label}</a>
+      <a class="phone" href={phones.second.href}>{phones.second.label}</a>
+    </div>
+    <div class="actions">
+      <a class="btn" href={phones.build.href}>Зателефонувати</a>
+      <a class="btn btn--outline" href={telegram}>Написати в Telegram</a>
+    </div>
+    <a class="link" href={`mailto:${email}`}>{email}</a>
+  </div>
+  <figure>
+    <Picture src={evening} alt="Нордіс увечері. Візуалізація проєкту" formats={["avif"]} fallbackFormat="webp" widths={[480, 800, 1100, 1400, 1728]} sizes="(min-width: 70rem) 52vw, 100vw" quality={70} />
+    <figcaption>Нордіс увечері. Візуалізація проєкту</figcaption>
+  </figure>
+  <div class="offices">
+    {offices.map((o) => (
+      <address>
+        <h3>{o.city}</h3>
+        <a class="link" href={mapUrl(o.query)}>{o.address}</a>
+      </address>
+    ))}
+  </div>
+</section>
+
+<style>
+  .contacts { display: grid; grid-template-columns: minmax(0, 1fr); padding-top: var(--section-gap-s); }
+  .text { display: grid; gap: var(--space-xl); justify-items: start; padding-inline: var(--gutter); }
+  .phones { display: grid; gap: var(--space-2xs); }
+  .phone { display: inline-flex; align-items: center; min-height: 2.75rem; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--text-h3); line-height: 1.1; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; transition: color var(--dur-micro) var(--ease-out); }
+  .phone--main { font-size: clamp(1.6875rem, 8vw, 3.25rem); letter-spacing: -0.025em; }
+  .phone:hover { color: var(--color-karkas); }
+  .phone:active { text-decoration: underline; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .link { font-weight: 400; }
+  figure { padding-top: var(--space-2xl); }
+  figure :global(img) { width: 100%; }
+  figcaption { padding: var(--space-xs) var(--gutter) 0; font-size: var(--text-sm); }
+  .offices { display: grid; gap: var(--space-lg); padding: var(--space-xl) var(--gutter) var(--section-gap-s); }
+  .offices .link { line-height: 1.4; }
+  @media (max-width: 39.99rem) {
+    .actions, .actions .btn { width: 100%; }
+    .text { gap: var(--space-lg); }
+  }
+  @media (min-width: 70rem) {
+    .contacts { grid-template-columns: var(--edge) minmax(0, 5fr) minmax(0, 6fr) var(--edge); grid-template-rows: auto 1fr; padding-top: 0; }
+    .text { grid-column: 2; grid-row: 1 / 3; align-content: space-between; padding: var(--section-gap-s) var(--space-2xl) var(--section-gap-s) 0; }
+    .phone--main { font-size: clamp(2.375rem, 3.3vw, 3rem); }
+    figure { grid-column: 3 / 5; padding: 0; }
+    figcaption { padding-inline: 0; }
+    .offices { grid-column: 3; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--gap-columns); padding: var(--space-2xl) 0 var(--section-gap-s); }
+  }
+</style>

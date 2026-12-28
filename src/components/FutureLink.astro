@@ -1,0 +1,7 @@
+---
+// A page of the full site that does not exist yet: inactive text with a short note, never a link.
+import { futureNote } from "../data/site";
+interface Props { class?: string; }
+const { class: cls } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0"><span class="future-link__text"><slot /></span><span class="future-link__note" aria-hidden="true">{futureNote}</span><span class="visually-hidden">({futureNote})</span></span>

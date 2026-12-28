@@ -1,0 +1,78 @@
+---
+import { Picture } from "astro:assets";
+import PriceTower from "./PriceTower.astro";
+import house from "../assets/nordis-new-1.jpg";
+import { areaLabel, heroProject as p } from "../data/projects";
+import { phones } from "../data/site";
+const works = {
+  turnkey: { full: "Ще електромережа, опалення, водопостачання й\u00a0оздоблення", short: "Ще мережі, опалення й оздоблення" },
+  plus: { full: "Ще утеплення, фасад, вікна, двері, тераси й\u00a0вентиляція", short: "Ще фасад, утеплення, вікна й тераси" },
+  karkas: { full: "Проєкт, фундамент, домокомплект і дах", short: "Проєкт, фундамент, домокомплект і дах" },
+};
+---
+<section id="hero" class="hero" data-rec="R-002,R-021">
+  <h1>Каркасні будинки під ключ із ціною ще до дзвінка</h1>
+  <div class="aside">
+    <p>Каркасні й модульні будинки по всій Україні. З&nbsp;2012&nbsp;року.</p>
+    <div class="actions">
+      <a class="btn" href={phones.build.href}>Зателефонувати</a>
+      <a class="btn btn--outline" href="#projects">Обрати проєкт</a>
+    </div>
+  </div>
+  <div class="scene">
+    <Picture src={house} alt={`${p.name}, ${areaLabel(p.area)}. Візуалізація проєкту`} formats={["avif"]} fallbackFormat="webp" widths={[480, 800, 1080, 1400, 1728]} sizes="(min-width: 70rem) calc(100vw - 27rem), 100vw" quality={72} loading="eager" fetchpriority="high" decoding="async" pictureAttributes={{ class: "house" }} />
+    <PriceTower project={p} works={works} class="hero-tower" />
+  </div>
+  <p class="sum-note">Вища ціна вже включає нижчу</p>
+  <div class="notes">
+    <p class="notes__caption">{p.name}, {areaLabel(p.area)}. Візуалізація проєкту</p>
+    <ul>
+      <li>Більше 600 об’єктів</li>
+      <li>3–4 місяці під ключ</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr); }
+  h1 { padding: var(--space-sm) var(--gutter); font-size: var(--text-h1); line-height: 1.02; text-wrap: balance; }
+  .scene { display: grid; grid-template-columns: minmax(0, 1fr); overflow: clip; }
+  .scene :global(.house) { display: block; aspect-ratio: 1728 / 822; }
+  .scene :global(.house img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 23%; }
+  .scene :global(.hero-tower) { min-height: 12.75rem; --tower-price: var(--text-price); }
+  .sum-note { order: 1; padding: var(--space-xs) var(--gutter) 0; font-size: var(--text-sm); font-weight: 600; line-height: 1.4; }
+  .aside { order: 2; display: flex; flex-direction: column-reverse; gap: var(--space-md); padding: var(--space-sm) var(--gutter) 0; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .actions .btn { flex: 1 1 auto; padding-inline: var(--space-sm); }
+  .notes { order: 3; display: grid; gap: var(--space-2xs); padding: var(--space-md) var(--gutter) 0; color: var(--color-text-2); font-size: var(--text-sm); }
+  .notes ul { display: flex; flex-wrap: wrap; column-gap: var(--space-xl); }
+
+  .scene :global(.floor) { padding-inline: var(--gutter); }
+  :global(.js) .scene :global(.floor) { animation: floor-in var(--dur-long) var(--ease-out) backwards; animation-delay: calc(var(--i) * 90ms); }
+  @keyframes floor-in { from { transform: translateY(var(--rise, 8px)); } }
+
+  @media (min-width: 40rem) {
+    .scene :global(.hero-tower) { min-height: 17rem; }
+    .aside { order: 0; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-xl); padding-block: 0 var(--space-lg); }
+    .actions .btn { flex-grow: 0; padding-inline: var(--space-xl); }
+  }
+
+  @media (min-width: 70rem) {
+    .hero { grid-template-columns: var(--edge) minmax(0, 1fr) var(--tower-w) var(--edge); align-items: end; }
+    h1 { grid-column: 2; margin-inline-end: calc(-1 * var(--space-xl)); padding: var(--space-lg) 0 var(--space-xl); line-height: 1.04; }
+    .aside { order: 0; grid-column: 3; flex-flow: column nowrap; align-items: stretch; justify-content: start; gap: var(--space-md); padding: var(--space-xs) 0 var(--space-xl) var(--space-xl); }
+    .actions { display: grid; }
+    .scene { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) calc(var(--tower-w) + var(--edge)); height: clamp(25rem, min(55svh, calc((100vw - var(--tower-w) - var(--gutter)) / 1.92)), var(--scene-max, 32.5rem)); }
+    .scene :global(.house) { min-height: 0; height: 100%; aspect-ratio: auto; }
+    .scene :global(.house img) { object-position: 50% 10%; }
+    .scene :global(.hero-tower) { min-height: 0; --rise: 16px; }
+    .scene :global(.floor) { grid-template-columns: 6rem calc(var(--tower-w) - var(--space-xl) - 6rem); justify-content: start; gap: var(--space-2xs) 0; padding-inline: var(--space-xl) 0; }
+    .scene :global(.floor__works) { font-size: var(--text-sm); }
+    .notes, .sum-note { grid-row: 3; align-self: start; padding-block: var(--space-md) 0; line-height: 1.5; }
+    .notes { order: 0; grid-column: 2; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-xl); padding-inline: 0; }
+    .sum-note { grid-column: 3; padding-inline: var(--space-xl) 0; }
+    .notes ul { flex-wrap: nowrap; }
+  }
+
+  @media (min-width: 100rem) { .scene { --scene-max: 38rem; } }
+</style>

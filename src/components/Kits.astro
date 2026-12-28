@@ -1,0 +1,116 @@
+---
+import { Picture } from "astro:assets";
+import FutureLink from "./FutureLink.astro";
+import site from "../assets/gogoliv-2-7.jpg";
+import { levels } from "../data/projects";
+import { dependsOnProject, works } from "../data/kits";
+const order = levels.map((l) => l.id);
+const kits = levels.map((l) => {
+  const reach = order.indexOf(l.id);
+  const inside = works.filter((w) => order.indexOf(w.from) <= reach);
+  const rest = works.filter((w) => order.indexOf(w.from) > reach);
+  const maybe = l.id === dependsOnProject.level ? rest.filter((w) => w.name === dependsOnProject.work) : [];
+  return { ...l, inside, maybe, out: rest.filter((w) => !maybe.includes(w)) };
+});
+---
+<section id="kits" class="kits" data-rec="R-003">
+  <div class="container grid">
+    <div class="head">
+      <h2>Що входить у кожну ціну</h2>
+      <p class="note">Кожен рядок — окремий вид робіт. Рядки без заливки в ціну не входять.</p>
+    </div>
+
+    <div class="towers">
+      {kits.map((k) => (
+        <article class="kit" data-level={k.id} data-open={k.id === "turnkey" ? "" : undefined}>
+          <h3 data-kit-title><span class="swatch"></span><span class="kit__name">{k.name}</span></h3>
+          <div class="kit__body" id={`kit-${k.id}`}>
+            <div class="works">
+              <p class="visually-hidden" id={`in-${k.id}`}>Входить</p>
+              <ul class="works__in" aria-labelledby={`in-${k.id}`}>
+                {k.inside.map((w) => <li data-level={w.from}>{w.name}</li>)}
+              </ul>
+              {k.maybe.length > 0 && (
+                <ul class="works__out" aria-label="Залежить від проєкту">
+                  {k.maybe.map((w) => <li class="is-maybe">{w.name} <span>Залежить від проєкту</span></li>)}
+                </ul>
+              )}
+              {k.out.length > 0 && (
+                <ul class="works__out" aria-labelledby={`out-${k.id}`}>
+                  {k.out.map((w) => <li>{w.name}</li>)}
+                </ul>
+              )}
+              <p class="works__label" id={`out-${k.id}`}>{k.out.length > 0 ? "Не входить" : "Входить усе"}</p>
+            </div>
+            <a class="link" href="#projects" data-set-kit={k.id}>Дивитися ціни: {k.name}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="side">
+      <figure>
+        <Picture src={site} alt="Каркасний будинок під час будівництва: дах уже є, стіни закриті плівкою, фасаду ще немає" formats={["avif"]} fallbackFormat="webp" widths={[480, 720, 960, 1280]} sizes="(min-width: 90rem) 560px, (min-width: 70rem) 40vw, 133vw" quality={70} />
+        <figcaption class="note">с. Гоголів, Київська область. Будинок зводиться: дах уже є, фасаду ще немає</figcaption>
+      </figure>
+      <p class="note">Вентиляція в комплектації «Каркас +» входить не в усі проєкти.</p>
+      <FutureLink>Повний склад комплектацій</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .kits { margin-top: var(--section-gap); padding-block: var(--section-gap-s); background: var(--color-surface); }
+  .grid { display: grid; gap: var(--space-xl); }
+  .head { display: grid; gap: var(--space-md); }
+  .head .note { max-width: 34rem; }
+
+  .kit { border-top: 1px solid var(--color-line); }
+  .kit:last-child { border-bottom: 1px solid var(--color-line); }
+  .kit h3 { display: flex; align-items: center; gap: var(--space-sm); min-height: 3.5rem; }
+  .kit h3 .swatch { width: 0.6em; height: 0.6em; }
+  .kit__name { flex: 1; }
+  .kit h3 :global(button) { display: flex; width: 100%; min-height: 3.5rem; align-items: center; justify-content: space-between; padding: 0; border: 0; background: transparent; font: inherit; letter-spacing: inherit; text-align: start; cursor: pointer; }
+  .kit h3 :global(button:hover) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .kit h3 :global(button:active) { color: var(--color-action); }
+  .kit h3 :global(button::after) { content: "+"; font-size: 1.75rem; font-weight: 400; line-height: 1; }
+  .kit h3 :global(button[aria-expanded="true"]::after) { content: "−"; }
+  .kit__body { padding-bottom: var(--space-md); }
+
+  /* Built from the ground up: the first work is the lowest floor */
+  .works, .works ul { display: flex; flex-direction: column-reverse; }
+  .works li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); min-height: 2.5rem; padding: var(--space-xs) var(--space-md); font-size: var(--text-sm); line-height: 1.25; }
+  .works__in li { border-top: 1px solid var(--color-surface); background: var(--swatch); color: var(--on-swatch); font-weight: 500; }
+  .works__out li { border: solid var(--color-line); border-width: 1px 1px 0; color: var(--color-text-2); }
+  .works__in + .works__out li:first-child { border-bottom-width: 1px; }
+  .is-maybe span { font-size: var(--text-xs); text-align: end; }
+  .works__label { padding-bottom: var(--space-xs); font-size: var(--text-sm); font-weight: 600; }
+  .kit .link { margin-top: var(--space-xs); }
+
+  .side { display: grid; gap: var(--space-sm); justify-items: start; }
+  .side figure { width: 100%; }
+  .side :global(img) { width: 100%; aspect-ratio: 1000 / 960; object-fit: cover; object-position: 100% 50%; }
+  .side figcaption { padding-top: var(--space-xs); }
+
+  @media (max-width: 69.99rem) {
+    :global(.js) .kit:not([data-open]) .kit__body { display: none; }
+  }
+  @media (min-width: 40rem) and (max-width: 69.99rem) {
+    .side figure { max-width: 34rem; }
+  }
+  @media (min-width: 70rem) {
+    .kits { margin-top: var(--section-gap-s); padding-block: var(--section-gap-s); }
+    .grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-2xl) var(--space-2xl); align-items: end; }
+    .head { grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: var(--space-2xl); align-items: end; }
+    .towers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
+    .kit, .kit:last-child { border: 0; }
+    .kit h3 { min-height: 0; padding-bottom: var(--space-md); }
+    .kit h3 .swatch { display: none; }
+    .kit__body { padding: 0; }
+    /* Two-line names fit too, so every floor of the three towers stays level */
+    .works li { min-height: 3.25rem; }
+  }
+  @media (min-width: 90rem) {
+    .works li { min-height: 2.75rem; }
+  }
+</style>

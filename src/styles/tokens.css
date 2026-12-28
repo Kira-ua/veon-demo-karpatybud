@@ -1,0 +1,105 @@
+/* Hallmark · shape: price tower page, bands in tower order at the end · genre: editorial · theme: custom · job: buy · idea: "Ціна будується разом із будинком: знизу каркас, над ним стіни й вікна, зверху готовий інтер’єр" · vibe: "daylight, solid, three materials, exact numbers"
+ * paper: #EDF0EC · accent: #449B2A · display: Geologica · body: Golos Text · hero: the Nordis house edge to edge, its three-price tower standing against it · nav: edge-aligned, six items and the phone number as text · footer: a timber band, the base of the page · imagery: client photos · signature: the house and the three-colour price tower beside it
+ * axes: cool light/wide grotesque/green · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, the diagram and the works towers are dense; one shared scale, one label row and one open project keep them readable */
+/* Hallmark · waive 39b · button.column holds a bar, a photograph and three lines of text · each diagram column is itself the control that opens the house, its height is the price */
+/* Hallmark · waive 49b · one a.link at 320px, a full street address with the office number · an address must stay complete, so it wraps on the narrowest phone */
+/* Hallmark · waive 71 · h3 in five figcaptions of the built block · place names are captions, they belong to the photograph above them and sit close to it */
+/* Hallmark · dismissed 49 · the column label is a stack of short nowrap lines (price, level, name, area), checked at 320 to 1920 */
+/* Hallmark · answered F4 · one recipe on three grounds: #2C7519 has only 2.55:1 on timber and no contrast on the green band, so concept.md sets a dark button on green and a green one on graphite */
+/* Hallmark · answered F19 · 500 is used only for small works lines on the coloured floors (4.66:1 on green), a readability fix from the demo review */
+/* Design tokens: the only source of colours, fonts, sizes and motion. Values come from design/concept.md. */
+@font-face { font-family: "Geologica Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Geologica Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Golos Text Variable"; font-style: normal; font-display: swap; font-weight: 400 900; src: url("@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2") format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: "Golos Text Variable"; font-style: normal; font-display: swap; font-weight: 400 900; src: url("@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212; }
+
+:root {
+  /* Colour: timber, graphite and green mean the three price levels and nothing else */
+  --color-bg: #EDF0EC;
+  --color-surface: #FBFCFA;
+  --color-text: #1B211D;
+  --color-text-2: #56605A;
+  --color-karkas: #DDA15E;
+  --color-plus: #343B3C;
+  --color-turnkey: #449B2A;
+  --color-accent: #449B2A;
+  --color-action: #2C7519;
+  --color-action-hover: #235F13;
+  --color-line: #7D8780;
+  --color-light: #F4F6F2;
+  --color-focus: var(--color-text);
+
+  /* Type */
+  --font-display: "Geologica Variable", "Geologica", system-ui, sans-serif;
+  --font-body: "Golos Text Variable", "Golos Text", system-ui, sans-serif;
+  --weight-display: 650;
+  --text-h1: clamp(2rem, 6vw, 3.75rem);
+  --text-statement: clamp(1.75rem, 4.6vw, 4.125rem);
+  --text-h2: clamp(1.875rem, 3.62vw, 3.25rem);
+  --text-quote: clamp(1.5rem, 2.78vw, 2.5rem);
+  --text-h3: clamp(1.375rem, 1.95vw, 1.75rem);
+  --text-price: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-md: 1rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.8125rem;
+
+  /* Space: steps of 4 and 8 */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.25rem;
+  --space-xl: 1.75rem;
+  --space-2xl: 2.5rem;
+  --space-3xl: 4rem;
+  --space-4xl: 7.5rem;
+  --gap-columns: 1.25rem;
+  --section-gap-s: 4.5rem;
+  --section-gap: 5rem;
+  --section-gap-l: 5.5rem;
+
+  /* Frame */
+  --container: 85rem;
+  --gutter: 1rem;
+  --edge: max(var(--gutter), calc((100% - var(--container)) / 2));
+  --header-h: 3.5rem;
+  --bar-h: 4.25rem;
+  --tower-w: 22.5rem;
+  --control-h: 3.25rem;
+  --radius: 0;
+
+  /* Motion */
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-state: 260ms;
+  --dur-long: 420ms;
+  --dur-grow: 600ms;
+
+  --z-raised: 1;
+  --z-sticky: 5;
+  --z-header: 10;
+  --z-toast: 20;
+}
+
+@media (min-width: 40rem) {
+  :root { --gutter: 1.5rem; }
+}
+
+@media (min-width: 70rem) {
+  :root {
+    --gutter: 2.5rem;
+    --header-h: 4.5rem;
+    --text-h1: clamp(3rem, calc(7.5vw - 2.125rem), 4.375rem);
+    --text-md: 1.0625rem;
+    --text-sm: 0.9375rem;
+    --section-gap-s: 6rem;
+    --section-gap: 7.5rem;
+    --section-gap-l: 9rem;
+  }
+}
+
+@media (min-width: 90rem) {
+  :root { --tower-w: 25rem; }
+}

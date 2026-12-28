@@ -1,0 +1,33 @@
+---
+// Three prices of one house as floors of a tower. Floor height is the real share of the turnkey sum.
+import { floors, uah, type Level, type Project } from "../data/projects";
+interface Props { project: Project; works?: Partial<Record<Level, { full: string; short: string }>>; class?: string; }
+const { project, works, class: cls } = Astro.props;
+const list = floors(project).reverse();
+const rows = list.map((f) => `${((f.adds / project.prices.turnkey) * 100).toFixed(1)}fr`).join(" ");
+---
+<ul class:list={["tower", cls]} style={`grid-template-rows:${rows}`} aria-label={`Ціни будинку ${project.name}`}>
+  {list.map((f, i) => (
+    <li class="floor" data-level={f.level} style={`--i:${list.length - 1 - i}`}>
+      <span class="floor__name">{f.name}</span>
+      <span class="floor__price">{uah(f.price)}</span>
+      {works?.[f.level] && (
+        <span class="floor__works"><span class="floor__full">{works[f.level]!.full}</span><span class="floor__short">{works[f.level]!.short}</span></span>
+      )}
+    </li>
+  ))}
+</ul>
+
+<style>
+  .tower { display: grid; }
+  .floor { position: relative; display: grid; grid-template-columns: auto 1fr; align-content: center; align-items: baseline; column-gap: var(--space-sm); min-height: 0; padding: var(--space-2xs) var(--space-md); color: var(--on-swatch); isolation: isolate; }
+  .floor::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--swatch); }
+  .floor__name { font-weight: 600; white-space: nowrap; }
+  .floor__price { justify-self: end; font-family: var(--font-display); font-weight: var(--weight-display); font-size: var(--tower-price, 1.375rem); line-height: 1.15; letter-spacing: -0.01em; white-space: nowrap; }
+  .floor__works { grid-column: 1 / -1; font-size: var(--text-sm); font-weight: 500; line-height: 1.35; text-wrap: balance; }
+  .floor__full { display: none; }
+  @media (min-width: 40rem) {
+    .floor__full { display: inline; }
+    .floor__short { display: none; }
+  }
+</style>
